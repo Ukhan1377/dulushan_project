@@ -1,0 +1,14 @@
+from django.shortcuts import render
+from .models import Worker, Client  # 1. Добавили импорт модели Client
+
+def index_page(request):
+    # Получаем всех сотрудников и всех клиентов из базы данных
+    all_workers = Worker.objects.all()
+    all_clients = Client.objects.all()
+
+    # 2. Передаем переменную 'clients' в шаблон index.html
+    context = {
+        'workers': all_workers,
+        'clients': all_clients,
+    }
+    return render(request, 'index.html', context)
